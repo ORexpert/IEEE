@@ -1,0 +1,27 @@
+name: lqvg_py37_cu111
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.7
+  - pip
+  - cudatoolkit=11.1
+  - pytorch=1.8.1
+  - torchvision=0.9.1
+  - torchaudio=0.8.1
+  - numpy
+  - scipy
+  - pillow
+  - pyyaml
+  - tqdm
+  - matplotlib
+  - cython
+  - pip:
+      - opencv-python
+      - gdown
+      - transformers==4.18.0
+      - tokenizers
+      - timm==0.4.12
+      - pycocotools

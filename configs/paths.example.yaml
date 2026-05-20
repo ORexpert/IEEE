@@ -1,0 +1,10 @@
+# Copy to paths.local.yaml if you want to document local paths.
+vlm_root: /workspace/VLM
+package_root: /workspace/rsvg_3090_repro_git_package
+
+dior_raw_root: /workspace/VLM/data/raw/DIOR-RSVG
+native_root: /workspace/VLM/data/rs_grounding/native
+
+lqvg_repo: /workspace/VLM/external_baselines/LQVG
+lqvg_output: /workspace/VLM/runs/3090_external_lqvg_dior
+ours_output: /workspace/VLM/runs/3090_ours_dior_eval

@@ -1,0 +1,32 @@
+# Data and weights should not be committed
+data/
+runs/
+external_baselines/
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Logs and large outputs
+*.log
+*.out
+*.err
+wandb/
+outputs/
+results/*
+!results/.gitkeep
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

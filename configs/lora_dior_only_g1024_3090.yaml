@@ -1,0 +1,35 @@
+# Template for DIOR-only LoRA training on RTX 3090.
+# This file may need small schema adjustments to match your train.py.
+experiment_name: lora_dior_only_g1024_3090
+model:
+  name: grounding_dino_lora
+  global_resolution: 1024
+  lora:
+    enabled: true
+    rank: 16
+    alpha: 32
+    dropout: 0.05
+    target_modules:
+      - q_proj
+      - k_proj
+      - v_proj
+      - out_proj
+      - fc1
+      - fc2
+train:
+  epochs: 5
+  batch_size: 2
+  grad_accum_steps: 4
+  learning_rate: 1.0e-4
+  weight_decay: 0.01
+  save_every_epoch: true
+  best_metric: overall/pr@0.5
+data:
+  train_jsonl: data/rs_grounding/dior_only/train_dior.jsonl
+  val_jsonl: data/rs_grounding/dior_only/val_dior.jsonl
+  test_jsonl: data/rs_grounding/dior_only/test_dior.jsonl
+  data_root: data/rs_grounding
+logging:
+  use_wandb: true
+  project: tinyground-rs
+  run_name: lora-dior-only-g1024-3090

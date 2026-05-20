@@ -1,0 +1,33 @@
+# Template for DIOR-only small-object local adapter training.
+# This file may need small schema adjustments to match your local adapter training script.
+experiment_name: local_dior_gtcrop_small_3090
+init_model: runs/3090_lora_dior_only_g1024/checkpoint_best.pt
+model:
+  name: grounding_dino_lora_local
+  local_resolution: 800
+  lora:
+    enabled: true
+    rank: 16
+    alpha: 32
+    dropout: 0.05
+local_training:
+  target_bins: [small]
+  crop_mode: gt
+  crop_scale: 5.0
+  min_crop_size: 256
+  crop_jitter: 0.2
+train:
+  epochs: 2
+  batch_size: 4
+  grad_accum_steps: 2
+  learning_rate: 5.0e-5
+  weight_decay: 0.01
+  save_every_epoch: true
+data:
+  train_jsonl: data/rs_grounding/dior_only/train_dior.jsonl
+  val_jsonl: data/rs_grounding/dior_only/val_dior.jsonl
+  data_root: data/rs_grounding
+logging:
+  use_wandb: true
+  project: tinyground-rs
+  run_name: local-dior-gtcrop-small-3090

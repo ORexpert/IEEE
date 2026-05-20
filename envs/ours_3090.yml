@@ -1,0 +1,28 @@
+name: vlm_ours_3090
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pytorch
+  - torchvision
+  - torchaudio
+  - pytorch-cuda=12.1
+  - numpy
+  - pandas
+  - pillow
+  - pyyaml
+  - tqdm
+  - matplotlib
+  - scipy
+  - pip:
+      - transformers
+      - accelerate
+      - peft
+      - wandb
+      - opencv-python
+      - gdown
+      - scikit-learn
